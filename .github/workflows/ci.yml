@@ -42,8 +42,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Fake test
-        run: echo "Run tests">build/test-results/test/results.xml
+      - name: Test
+        run: ./gradlew --no-daemon test
 
       - name: Upload test reports
         if: ${{ !cancelled() }}           # run this step even if previous step failed
