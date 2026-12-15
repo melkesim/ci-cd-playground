@@ -43,10 +43,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Echo test
-        run: echo "Testing!!!"
+        run: echo "Testing!!! eeee"
 
   docker:
     name: Build Docker image
+    if: github.event_name == 'push'
     needs: test
     runs-on: ubuntu-latest
     steps:
